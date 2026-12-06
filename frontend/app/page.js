@@ -15,6 +15,7 @@ const initialData = {
   Oldpeak: "",
   ST_Slope: "",
 };
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 const sections = [
   {
@@ -220,7 +221,7 @@ export default function Home() {
     setError("");
     setPrediction(null);
     try {
-      const response = await fetch("http://127.0.0.1:8000/predict", {
+      const response = await fetch(`${API_BASE_URL}/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
