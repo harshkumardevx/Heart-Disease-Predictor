@@ -80,15 +80,14 @@ def predict(data: PatientData):
 
 from fastapi.middleware.cors import CORSMiddleware
 
-allowed_origins = [
-    origin.strip()
-    for origin in os.getenv("FRONTEND_ORIGINS", "http://localhost:3000").split(",")
-    if origin.strip()
+origins = [
+    "http://localhost:3000",
+    "https://heart-disease-predictor-fyb9qheop-har10.vercel.app"
 ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=allowed_origins,
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
